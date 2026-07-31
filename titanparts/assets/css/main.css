@@ -1,0 +1,368 @@
+/**
+ * TitanParts — estilos extra del front.
+ * El diseño principal vive en theme.json. Aquí solo van ajustes puntuales
+ * y la capa de estilo para WooCommerce (catálogo técnico B2B).
+ */
+
+/* ------------------------------------------------------------------ */
+/* Base y accesibilidad                                                */
+/* ------------------------------------------------------------------ */
+
+.skip-link {
+	position: absolute;
+	left: -9999px;
+	top: 0;
+	z-index: 100000;
+	padding: 0.75rem 1rem;
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--base);
+	font-weight: 600;
+}
+.skip-link:focus {
+	left: 0;
+}
+
+a,
+.wp-element-button,
+.woocommerce a.button,
+.woocommerce button.button {
+	transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+:where(a, button, input, select, textarea, .wp-element-button):focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 3px;
+}
+
+/* Listas sin viñetas (pie de página). */
+.is-style-none {
+	list-style: none;
+	padding-left: 0;
+}
+.is-style-none li {
+	margin-bottom: 0.45rem;
+}
+.site-footer a {
+	color: var(--wp--preset--color--sand);
+	text-decoration: none;
+}
+.site-footer a:hover {
+	color: var(--wp--preset--color--accent);
+	text-decoration: underline;
+}
+
+.site-header__cart a {
+	text-decoration: none;
+	color: var(--wp--preset--color--primary);
+}
+.site-header__cart a:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+/* Texto técnico monoespaciado (marcas, contacto, referencias). */
+.tp-mono,
+.tp-brands {
+	font-family: var(--wp--preset--font-family--mono);
+}
+
+/* Buscador de numero de parte en la cabecera. */
+.tp-search .wp-block-search__inside-wrapper {
+	min-width: 18rem;
+}
+
+.tp-search .wp-block-search__input {
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 3px;
+	flex-grow: 1;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--x-small);
+	/* Suficiente para que "N.º de parte..." se lea completo. */
+	min-width: 13rem;
+	padding: 0.5rem 0.7rem;
+	text-overflow: ellipsis;
+}
+
+/* En pantallas intermedias reducimos antes de ocultarlo del todo. */
+@media (max-width: 1100px) {
+	.tp-search .wp-block-search__inside-wrapper {
+		min-width: 14rem;
+	}
+	.tp-search .wp-block-search__input {
+		min-width: 10rem;
+	}
+}
+@media (max-width: 781px) {
+	.tp-search {
+		display: none;
+	}
+}
+
+/* Tarjetas de categoría: realce al pasar el cursor. */
+.tp-cat-card {
+	transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.tp-cat-card:hover {
+	border-color: var(--wp--preset--color--accent) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* WooCommerce — markup clásico                                        */
+/* ------------------------------------------------------------------ */
+
+.woocommerce ul.products {
+	gap: var(--wp--preset--spacing--m);
+	margin: 0;
+	padding: 0;
+}
+
+.woocommerce ul.products li.product {
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 3px;
+	margin: 0 0 var(--wp--preset--spacing--m);
+	padding: var(--wp--preset--spacing--s);
+	text-align: left;
+}
+
+.woocommerce ul.products li.product:hover {
+	border-color: var(--wp--preset--color--accent);
+}
+
+.woocommerce ul.products li.product a img {
+	background-color: var(--wp--preset--color--base-alt);
+	margin-bottom: var(--wp--preset--spacing--s);
+}
+
+/* Títulos: sans robusta, no serif. */
+.woocommerce ul.products li.product .woocommerce-loop-product__title,
+.woocommerce div.product .product_title {
+	font-family: var(--wp--preset--font-family--display);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+	font-size: var(--wp--preset--font-size--medium);
+	padding: 0;
+}
+
+.woocommerce ul.products li.product a {
+	text-decoration: none;
+}
+
+/* Precios: tabulares, fáciles de comparar. */
+.woocommerce ul.products li.product .price,
+.woocommerce div.product p.price {
+	color: var(--wp--preset--color--primary);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--small);
+	font-variant-numeric: tabular-nums;
+	font-weight: 500;
+}
+
+.woocommerce ul.products li.product .price del,
+.woocommerce div.product p.price del {
+	color: var(--wp--preset--color--muted);
+	margin-right: 0.5rem;
+	opacity: 1;
+}
+
+.woocommerce ul.products li.product .price ins,
+.woocommerce div.product p.price ins {
+	background: transparent;
+	color: var(--wp--preset--color--accent);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+/* SKU y meta del producto en monoespaciada. */
+.woocommerce div.product .product_meta,
+.woocommerce div.product .product_meta .sku,
+.woocommerce .sku_wrapper {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--x-small);
+	letter-spacing: 0.02em;
+}
+
+/* Estado de stock. */
+.woocommerce div.product .stock.in-stock {
+	color: var(--wp--preset--color--success);
+	font-weight: 600;
+}
+.woocommerce div.product .stock.out-of-stock {
+	color: var(--wp--preset--color--accent);
+	font-weight: 600;
+}
+
+/* Botones. */
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit,
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce input.button.alt {
+	background-color: var(--wp--preset--color--accent);
+	border: 0;
+	border-radius: 3px;
+	color: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	line-height: 1;
+	padding: 0.9rem 1.6rem;
+	text-transform: uppercase;
+}
+
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover,
+.woocommerce #respond input#submit:hover,
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce input.button.alt:hover {
+	background-color: var(--wp--preset--color--accent-hover);
+	color: var(--wp--preset--color--base);
+}
+
+/* Etiqueta de oferta. */
+.woocommerce span.onsale {
+	background-color: var(--wp--preset--color--warning);
+	border-radius: 3px;
+	color: var(--wp--preset--color--primary);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1;
+	min-height: 0;
+	min-width: 0;
+	padding: 0.45rem 0.7rem;
+	text-transform: uppercase;
+}
+
+/* Avisos. */
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+	background-color: var(--wp--preset--color--base-alt);
+	border-top-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--primary);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+/* Formularios. */
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.woocommerce form .form-row select,
+.woocommerce-page form .form-row input.input-text {
+	background-color: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 3px;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--small);
+	padding: 0.7rem 0.9rem;
+}
+
+/* Migas y tablas técnicas. */
+.woocommerce .woocommerce-breadcrumb {
+	color: var(--wp--preset--color--muted);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--x-small);
+}
+
+.woocommerce table.shop_table,
+.woocommerce table.shop_attributes {
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 3px;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.woocommerce table.shop_attributes td {
+	font-family: var(--wp--preset--font-family--mono);
+}
+
+/* ------------------------------------------------------------------ */
+/* WooCommerce — bloques modernos (Product Collection)                 */
+/* ------------------------------------------------------------------ */
+
+.wc-block-product-template .wp-block-post-title,
+.wc-block-grid__product-title {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+	margin-block: 0.5rem 0.25rem;
+}
+
+.wc-block-product-template .wp-block-post-title a,
+.wc-block-grid__product-title a {
+	text-decoration: none;
+}
+
+.wp-block-woocommerce-product-price .woocommerce-Price-amount,
+.wc-block-grid__product-price {
+	color: var(--wp--preset--color--primary);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--small);
+	font-variant-numeric: tabular-nums;
+	font-weight: 500;
+}
+
+.wp-block-woocommerce-product-price del,
+.wc-block-grid__product-price del {
+	color: var(--wp--preset--color--muted);
+	margin-right: 0.4rem;
+	opacity: 1;
+}
+
+.wp-block-woocommerce-product-price ins,
+.wc-block-grid__product-price ins {
+	background: transparent;
+	color: var(--wp--preset--color--accent);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wp-block-woocommerce-product-image img,
+.wc-block-grid__product-image img {
+	background-color: var(--wp--preset--color--base-alt);
+}
+
+.wp-block-woocommerce-product-sale-badge,
+.wc-block-grid__product-onsale {
+	background-color: var(--wp--preset--color--warning);
+	border: 0;
+	border-radius: 3px;
+	color: var(--wp--preset--color--primary);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	padding: 0.4rem 0.65rem;
+	text-transform: uppercase;
+}
+
+.wp-block-woocommerce-product-button .wp-block-button__link,
+.wc-block-grid__product-add-to-cart .wp-block-button__link {
+	background-color: var(--wp--preset--color--accent);
+	border-radius: 3px;
+	color: var(--wp--preset--color--base);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	padding: 0.8rem 1.4rem;
+	text-transform: uppercase;
+	width: 100%;
+}
+
+.wp-block-woocommerce-product-button .wp-block-button__link:hover,
+.wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
+	background-color: var(--wp--preset--color--accent-hover);
+}

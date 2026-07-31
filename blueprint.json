@@ -1,0 +1,27 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "Vestí Preview",
+        "author": "tonnycardenas",
+        "description": "Previsualiza el block theme vesti con contenido de ejemplo (entradas, categorias y paginas)."
+    },
+    "landingPage": "/",
+    "preferredVersions": { "php": "8.3", "wp": "latest" },
+    "login": true,
+    "siteOptions": {
+        "blogname": "WP-CMS",
+        "blogdescription": "Tema propio de bloques — vista previa",
+        "permalink_structure": "/%postname%/"
+    },
+    "steps": [
+        { "step": "activateTheme", "themeFolderName": "vesti" },
+        { "step": "wp-cli", "command": "wp term create category Noticias --slug=noticias" },
+        { "step": "wp-cli", "command": "wp term create category Guias --slug=guias" },
+        { "step": "wp-cli", "command": "wp post create --post_type=post --post_title='Bienvenido a WP-CMS' --post_status=publish --post_category=noticias --post_content='<!-- wp:paragraph --><p>Esta es la primera entrada de ejemplo. Sirve para comprobar la plantilla single.html, el header, el footer y los estilos definidos en theme.json.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class=\"wp-block-heading\">Un subtitulo de prueba</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Texto con un <a href=\"#\">enlace</a> para ver el color de acento y el hover.</p><!-- /wp:paragraph -->'" },
+        { "step": "wp-cli", "command": "wp post create --post_type=post --post_title='Como personalizar el tema' --post_status=publish --post_category=guias --post_content='<!-- wp:paragraph --><p>Segunda entrada de ejemplo. Edita colores y tipografia desde Apariencia > Editor o en el archivo theme.json.</p><!-- /wp:paragraph --><!-- wp:list --><ul class=\"wp-block-list\"><li>Colores</li><li>Tipografia fluida</li><li>Espaciado</li></ul><!-- /wp:list -->'" },
+        { "step": "wp-cli", "command": "wp post create --post_type=post --post_title='Rendimiento y SEO' --post_status=publish --post_category=guias --post_content='<!-- wp:paragraph --><p>Tercera entrada. El tema incluye ajustes de performance y hardening basico, y esta preparado para SEO tecnico.</p><!-- /wp:paragraph -->'" },
+        { "step": "wp-cli", "command": "wp post create --post_type=post --post_title='Bloques y patrones' --post_status=publish --post_category=noticias --post_content='<!-- wp:paragraph --><p>Cuarta entrada para llenar la rejilla de destacados de la portada.</p><!-- /wp:paragraph --><!-- wp:quote --><blockquote class=\"wp-block-quote\"><p>Una cita de ejemplo para ver el estilo.</p></blockquote><!-- /wp:quote -->'" },
+        { "step": "wp-cli", "command": "wp post create --post_type=page --post_title='Acerca de' --post_status=publish --post_content='<!-- wp:paragraph --><p>Pagina de ejemplo para probar la plantilla page.html. Aqui iria informacion sobre el sitio o la marca.</p><!-- /wp:paragraph -->'" },
+        { "step": "wp-cli", "command": "wp post create --post_type=page --post_title='Contacto' --post_status=publish --post_content='<!-- wp:paragraph --><p>Pagina de contacto de ejemplo.</p><!-- /wp:paragraph -->'" }
+    ]
+}

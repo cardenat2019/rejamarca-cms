@@ -1,0 +1,21 @@
+/*
+Theme Name: Vestí
+Theme URI: https://vesti.example.com
+Author: Tonny Cardenas
+Author URI: https://vesti.example.com
+Description: Tema de bloques (Full Site Editing) para Vestí, tienda de ropa. Estética boutique atemporal — monocromo cálido con acento terracota, títulos en Cormorant Garamond y texto en Inter. Compatible con WooCommerce.
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: vesti
+Tags: block-styles, full-site-editing, wide-blocks, block-patterns, editor-style, custom-colors, custom-menu, featured-images, translation-ready, e-commerce
+*/
+
+/*
+ * En un block theme el diseño vive en theme.json.
+ * Los ajustes que theme.json no cubre están en assets/css/main.css.
+ * Tipografías auto-alojadas en assets/fonts/ (SIL OFL — ver OFL-NOTICE.txt).
+ */

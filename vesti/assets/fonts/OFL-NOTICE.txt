@@ -1,0 +1,7 @@
+Fuentes incluidas en este tema:
+
+- Cormorant Garamond — Copyright 2015 The Cormorant Project Authors
+- Inter — Copyright 2016 The Inter Project Authors
+
+Ambas distribuidas bajo la SIL Open Font License, Version 1.1.
+https://openfontlicense.org
