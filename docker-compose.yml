@@ -40,8 +40,8 @@ services:
     volumes:
       - wp_data:/var/www/html                                   # WordPress persistente (core, plugins, uploads)
       - ./vesti:/var/www/html/wp-content/themes/vesti           # TU TEMA en vivo (editas y refrescas)
-      - ./titanparts:/var/www/html/wp-content/themes/titanparts   # Tema TitanParts (industrial)
-      - ./plugins/titanparts-compatibilidad:/var/www/html/wp-content/plugins/titanparts-compatibilidad
+      - ./rejamarca:/var/www/html/wp-content/themes/rejamarca   # Tema Rejamarca (industrial)
+      - ./plugins/rejamarca-compatibilidad:/var/www/html/wp-content/plugins/rejamarca-compatibilidad
     ports:
       - "${WP_PORT:-8080}:80"
     networks: [vesti]
@@ -62,8 +62,8 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./vesti:/var/www/html/wp-content/themes/vesti
-      - ./titanparts:/var/www/html/wp-content/themes/titanparts   # Tema TitanParts (industrial)
-      - ./plugins/titanparts-compatibilidad:/var/www/html/wp-content/plugins/titanparts-compatibilidad
+      - ./rejamarca:/var/www/html/wp-content/themes/rejamarca   # Tema Rejamarca (industrial)
+      - ./plugins/rejamarca-compatibilidad:/var/www/html/wp-content/plugins/rejamarca-compatibilidad
       - ./_export:/export                                       # destino de backups/migración
     working_dir: /var/www/html
     networks: [vesti]

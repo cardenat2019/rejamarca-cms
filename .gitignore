@@ -1,6 +1,7 @@
 # Dependencias / build
 node_modules/
 vendor/
+Images/
 /build/
 /dist/
 
@@ -37,3 +38,4 @@ Thumbs.db
 # Editores
 .vscode/
 .idea/
+

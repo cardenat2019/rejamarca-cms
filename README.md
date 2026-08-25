@@ -5,7 +5,7 @@ la misma arquitectura. Se alterna entre ellos desde Apariencia → Temas.
 
 | Tema | Marca | Sector | Estado |
 |---|---|---|---|
-| [`titanparts/`](./titanparts) | **TitanParts** | Repuestos para maquinaria pesada y montacargas | 🟢 Activo |
+| [`rejamarca/`](./rejamarca) | **Rejamarca** | Repuestos para maquinaria pesada y montacargas | 🟢 Activo |
 | [`vesti/`](./vesti) | **Vestí** | Tienda de ropa | ⚪ Inactivo |
 
 - 📋 Plan, identidades y roadmap: [`PLAN.md`](./PLAN.md)
@@ -34,7 +34,7 @@ Ambas carpetas están montadas en vivo dentro del contenedor: edita y refresca e
 ```bash
 make refresh   # ⚠️ tras AÑADIR o RENOMBRAR un patrón (WordPress los cachea)
 make wp CMD="theme activate vesti"        # cambiar a Vestí
-make wp CMD="theme activate titanparts"   # cambiar a TitanParts
+make wp CMD="theme activate rejamarca"   # cambiar a Rejamarca
 make logs      # logs de WordPress
 make down      # apagar (conserva datos)
 ```
@@ -43,11 +43,15 @@ make down      # apagar (conserva datos)
 
 - **`theme.json`** — paleta, tipografía fluida, espaciado y layout de la marca
 - **Tipografías auto-alojadas** (SIL OFL, sin Google Fonts en runtime)
-  - TitanParts: Barlow + Inter + IBM Plex Mono
+  - Rejamarca: Barlow + Inter + IBM Plex Mono
   - Vestí: Cormorant Garamond + Inter
 - **9 plantillas** — portada, entrada, página, archivo, búsqueda, 404 y 2 personalizadas
 - **6 patrones** — hero, ventajas, productos destacados, categorías, CTA, entradas
 - **WooCommerce** — soporte declarado, galería de producto y CSS alineado a la marca
+- **Redes sociales** (Rejamarca) — Instagram, TikTok, Telegram y WhatsApp en el pie
+- **Botón flotante de WhatsApp** (Rejamarca) — se configura en **Ajustes → WhatsApp**
+- **Idioma** — sitio y WooCommerce en español (`es_ES`)
+- **Rejilla responsive** — 1 columna en móvil · 2 en tablet · 4 en escritorio
 - **Accesibilidad** — skip link y foco visible (WCAG AA)
 - **Seguridad y performance** — cabeceras, versión oculta, sin emojis
 
@@ -57,7 +61,7 @@ make down      # apagar (conserva datos)
 WP-CMS/
 ├── PLAN.md · README.md · MIGRATION.md
 ├── docker-compose.yml · Makefile · .env
-├── titanparts/    # tema industrial (activo)
+├── rejamarca/    # tema industrial (activo)
 └── vesti/         # tema de moda (conservado)
 ```
 
